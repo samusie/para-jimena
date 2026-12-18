@@ -1,0 +1,469 @@
+
+/* Configuración general */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilos del cuerpo */
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #160d20, #48213d);
+    color: #ffe1eb;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Contenedor principal */
+
+.contenedor {
+    text-align: center;
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Título principal */
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #ffb6d0;
+}
+
+/* Texto introductorio */
+
+.contenedor > p {
+    font-size: 17px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Botón para abrir la carta */
+
+#abrir-carta {
+    background-color: #e94f89;
+    color: white;
+    border: none;
+
+    padding: 15px 30px;
+    border-radius: 30px;
+
+    font-size: 17px;
+    cursor: pointer;
+
+    transition: transform 0.3s ease,
+                background-color 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+
+#abrir-carta:hover {
+    background-color: #ff78a8;
+    transform: scale(1.05);
+}
+
+/* Diseño de la carta */
+
+#carta {
+    background-color: #fff0f5;
+    color: #48213d;
+
+    padding: 30px;
+    margin-top: 30px;
+
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Título de la carta */
+
+#carta h2 {
+    color: #d63372;
+    margin-bottom: 20px;
+}
+
+/* Texto de la carta */
+
+#carta p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Ocultar la carta inicialmente */
+
+.oculto {
+    display: none;
+}
+
+
+/* Contenedor del sobre */
+
+.sobre-contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    height: 220px;
+    margin-bottom: 25px;
+
+    perspective: 1000px;
+}
+
+/* Cuerpo principal del sobre */
+
+.sobre {
+    position: relative;
+
+    width: 280px;
+    height: 180px;
+
+    background-color: #e782a8;
+    border-radius: 5px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Solapa superior */
+
+.solapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #ffc9da;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 55%
+    );
+
+    transform-origin: top;
+    transition: transform 1s ease;
+
+    z-index: 4;
+}
+
+/* Hoja interior */
+
+.papel {
+    position: absolute;
+
+    width: 85%;
+    height: 85%;
+
+    left: 7.5%;
+    bottom: 5%;
+
+    background-color: #fff0f5;
+    color: #b92c68;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 5px;
+
+    transition: transform 1s ease;
+
+    z-index: 2;
+}
+
+/* Parte frontal del sobre */
+
+.bolsillo {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: #f3a0bb;
+
+    clip-path: polygon(
+        0 0,
+        50% 55%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 3;
+}
+
+/* Sello decorativo */
+
+.sello {
+    position: absolute;
+
+    top: 45%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 25px;
+
+    z-index: 5;
+
+    transition: opacity 0.3s ease;
+}
+
+
+/* Animación al abrir el sobre */
+
+.sobre.abierto .solapa {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.sobre.abierto .papel {
+    transform: translateY(-65px);
+    transition-delay: 0.5s;
+}
+
+.sobre.abierto .sello {
+    opacity: 0;
+}
+
+
+/* Presentación del mensaje */
+
+#mensaje {
+    min-height: 120px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #653047;
+    white-space: pre-line;
+}
+
+/* Firma de la carta */
+
+.firma {
+    margin-top: 25px;
+    font-style: italic;
+    font-weight: bold;
+    color: #c53371;
+}
+
+/* Animación de aparición de la carta */
+
+#carta:not(.oculto) {
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Contenedor de los corazones */
+
+#contenedor-corazones {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 10;
+}
+
+/* Estilos de cada corazón */
+
+.corazon {
+    position: absolute;
+    bottom: -40px;
+
+    opacity: 0;
+
+    animation: flotar linear forwards;
+}
+
+/* Animación de los corazones */
+
+@keyframes flotar {
+
+    0% {
+        transform: translateY(0) rotate(-15deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    85% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(20deg);
+        opacity: 0;
+    }
+
+}
+
+
+/* Botón de la sorpresa */
+
+#boton-sorpresa {
+    margin-top: 25px;
+    padding: 12px 20px;
+
+    background-color: #e94f89;
+    color: white;
+
+    border: none;
+    border-radius: 25px;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: transform 0.3s ease;
+}
+
+#boton-sorpresa:hover {
+    transform: scale(1.05);
+}
+
+/* Contenedor de la sorpresa */
+
+#sorpresa-final {
+    margin-top: 30px;
+    padding: 20px;
+
+    border-top: 1px solid #e7a4bd;
+
+    animation: aparecer 1s ease;
+}
+
+/* Corazón animado */
+
+.corazon-latido {
+    font-size: 80px;
+    margin-bottom: 20px;
+
+    animation: latido 1.2s ease-in-out infinite;
+}
+
+/* Animación de latido */
+
+@keyframes latido {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+}
+
+/* Mantener ocultos los elementos */
+
+#boton-sorpresa.oculto,
+#sorpresa-final.oculto {
+    display: none;
+}
+
+
+/* ===================================
+   DISEÑO RESPONSIVE PARA CELULARES
+=================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 10px;
+    }
+
+    .contenedor {
+        width: 100%;
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 15px;
+    }
+
+    .contenedor > p {
+        font-size: 15px;
+    }
+
+    /* Ajustar el sobre */
+
+    .sobre-contenedor {
+        height: 190px;
+        margin-bottom: 20px;
+    }
+
+    .sobre {
+        width: 240px;
+        height: 155px;
+    }
+
+    /* Ajustar los botones */
+
+    #abrir-carta,
+    #boton-sorpresa {
+        max-width: 100%;
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    /* Ajustar la carta */
+
+    #carta {
+        padding: 20px 15px;
+        margin-top: 25px;
+    }
+
+    #carta h2 {
+        font-size: 23px;
+    }
+
+    #mensaje {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .firma {
+        font-size: 14px;
+    }
+
+    /* Ajustar sorpresa final */
+
+    #sorpresa-final {
+        padding: 15px 5px;
+    }
+
+    .corazon-latido {
+        font-size: 65px;
+    }
+
+}
